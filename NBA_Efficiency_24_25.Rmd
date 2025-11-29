@@ -1,0 +1,46 @@
+---
+title: "NBA Efficiency 24-25 Season"
+author: "Connor Inglima"
+date: "2025-11-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(ggplot2)
+library(dplyr)
+```
+
+Introduction
+
+This report documents my NBA efficiency project for the 2024–2025 season. I created one function that calculates a player's efficiency, another that finds the top 15 most efficient players in the dataset, and a final function that creates a visualization comparing any two chosen stats. This R Markdown file shows how the functions work and presents the results clearly.
+
+# Load Functions and Data
+```{r}
+nba_data <- read.csv("data/nba_24_25.csv")
+
+source(file.path("R", "player_eff.R"))
+source(file.path("R", "top_n_eff_plot.R"))
+source(file.path("R", "player_compare_plot.R"))
+
+
+head(nba_data)
+```
+
+# Player Efficiency Example
+```{r}
+player_eff(nba_data, "Nikola Jokić")
+```
+
+# Top 15 Most Efficient Players
+```{r}
+top_n_eff_plot(nba_data)
+```
+
+# Comparison Plot
+```{r}
+player_compare_plot(nba_data, "LeBron James", "Nikola Jokić")
+```
+
+
+
